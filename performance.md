@@ -5,7 +5,7 @@ See also: [Profiling](profiling)
 Here are timing info for the whispers.py benchmark. This benchmark creates 200 threads,
 each has a left and right queues. The tread read from the previous thread left queue,
 and write to the next thread right queue. During the test, we write 5000 messages to
-the leftmost queue, and reading messages from the rightmost queue.
+the leftmost queue, and read messages from the rightmost queue.
 
 Each machine is tested with Python 2 threading, Python 3 threading, Python 2 with pthreading
 and Python 2 with cthreading.
