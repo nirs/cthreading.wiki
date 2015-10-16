@@ -82,20 +82,20 @@ application.
 $ time taskset -c 1 python whispers.py -m cthreading
 real	0m3.357s
 user	0m3.074s
-sys	0m0.282s
+sys     0m0.282s
 
 $ time taskset -c 1 python whispers.py
 real	0m4.649s
 user	0m4.520s
-sys	0m0.130s
+sys     0m0.130s
 
 $ time taskset -c 1 python3 whispers.py
 real	0m7.481s
 user	0m7.455s
-sys	0m0.028s
+sys     0m0.028s
 
 $ time taskset -c 1 python whispers.py -m pthreading
 real	0m7.840s
 user	0m7.584s
-sys	0m0.258s
+sys     0m0.258s
 ```
