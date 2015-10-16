@@ -19,25 +19,25 @@ and Python 2 with cthreading.
 - python 3: 3.4.2
 
 ```
-$ time python whispers.py
-real	0m21.628s
-user	0m23.881s
-sys     0m13.194s
+$ time python whispers.py -m cthreading
+real	0m4.445s
+user	0m4.840s
+sys     0m0.867s
 
 $ time python3 whispers.py
 real	0m18.348s
 user	0m18.103s
 sys     0m3.152s
 
+$ time python whispers.py
+real	0m21.628s
+user	0m23.881s
+sys     0m13.194s
+
 $ time python whispers.py -m pthreading
 real	0m30.421s
 user	0m34.002s
 sys     0m17.037s
-
-$ time python whispers.py -m cthreading
-real	0m4.445s
-user	0m4.840s
-sys     0m0.867s
 ```
 
 ## DELL OptiPlex 9020
@@ -49,25 +49,25 @@ sys     0m0.867s
 - python 3: 3.4.2
 
 ```
-$ time python whispers.py 
-real	0m14.914s
-user	0m16.986s
-sys     0m12.690s
+$ time python whispers.py -m cthreading
+real	0m2.664s
+user	0m2.965s
+sys     0m0.808s
 
 $ time python3 whispers.py
 real	0m9.664s
 user	0m8.949s
 sys     0m1.812s
 
+$ time python whispers.py 
+real	0m14.914s
+user	0m16.986s
+sys     0m12.690s
+
 $ time python whispers.py -m pthreading
 real	0m20.169s
 user	0m23.062s
 sys     0m17.022s
-
-$ time python whispers.py -m cthreading
-real	0m2.664s
-user	0m2.965s
-sys     0m0.808s
 ```
 
 ## CPU Afinity
