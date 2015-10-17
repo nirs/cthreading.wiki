@@ -47,8 +47,14 @@ sys     0m17.037s
 - os: Fedora 22
 - python 2: 2.7.10
 - python 3: 3.4.2
+- pypy: 2.4.0
 
 ```
+$ time pypy whispers.py
+real	0m2.032s
+user	0m0.609s
+sys	0m0.107s
+
 $ time python whispers.py -m cthreading
 real	0m2.664s
 user	0m2.965s
