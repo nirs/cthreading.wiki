@@ -51,9 +51,9 @@ sys     0m17.037s
 
 ```
 $ time pypy whispers.py
-real	0m2.032s
-user	0m0.609s
-sys	0m0.107s
+real    0m2.032s
+user    0m0.609s
+sys     0m0.107s
 
 $ time python whispers.py -m cthreading
 real	0m2.664s
