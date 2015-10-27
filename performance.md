@@ -106,7 +106,7 @@ user	0m23.062s
 sys     0m17.022s
 ```
 
-## lenovo-x3950
+## lenovo-x3950 - RHEL 7.2
 
 - cpu: Intel(R) Xeon(R) CPU E7-8880 v2 @ 2.50GHz
 - cores: 240 (120 physical)
