@@ -76,6 +76,64 @@ user	0m23.062s
 sys     0m17.022s
 ```
 
+## Untitled Server
+
+- cpu: Intel(R) Xeon(R) CPU E5-4620 0 @ 2.20GHz
+- cores: 64
+- os: RHEL 7
+- python: 2.7.5
+
+### whispers.py
+```
+$ time python whispers.py -m cthreading
+real    0m6.223s
+user    0m5.824s
+sys     0m2.427s
+
+$ time python whispers.py
+real    0m40.824s
+user    0m35.608s
+sys     0m33.613s
+
+$ time python whispers.py -m pthreading
+real    0m57.119s
+user    0m51.028s
+sys     0m42.572s
+```
+### threadpool.py
+```
+$ time python threadpool.py -m cthreading
+real    0m17.513s
+user    0m14.525s
+sys     0m9.974s
+
+$ time python threadpool.py
+real    0m44.636s
+user    0m39.908s
+sys     0m30.578s
+
+$ time python threadpool.py -m pthreading
+real    0m54.032s
+user    0m47.361s
+sys     0m26.339s
+```
+### sleepless.py
+```
+$ time python sleepless.py -m cthreading
+real    0m10.123s
+user    0m0.085s
+sys     0m0.112s
+
+$ time python sleepless.py -m pthreading
+real    0m10.175s
+user    0m0.159s
+sys     0m0.121s
+
+$ time python sleepless.py
+real    0m10.194s
+user    0m1.275s
+sys     0m0.927s
+```
 ## CPU Afinity
 
 Limiting Python to single cpu improve the performance radically for this benchmark.
