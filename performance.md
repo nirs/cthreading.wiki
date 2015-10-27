@@ -216,6 +216,127 @@ user    0m0.095s
 sys     0m0.232s
 ```
 
+## lenovo-x3950 - RHEL 6.7
+
+- cpu: Intel(R) Xeon(R) CPU E7-8880 v2 @ 2.50GHz
+- cores: 240 (120 physical)
+- os: RHEL 6.7
+- python: 2.6.6
+
+### whispers.py
+
+```
+$ time python whispers.py -m cthreading
+real    0m5.988s
+user    0m6.370s
+sys     0m1.947s
+
+$ time python whispers.py
+real    1m22.355s
+user    1m23.166s
+sys     1m19.402s
+
+$ time python whispers.py -m pthreading
+real    1m50.184s
+user    1m53.404s
+sys     1m39.928s
+```
+
+### whispers.py (pinned to 1 cpu)
+
+```
+$ time taskset -c 1 python whispers.py -m cthreading
+real    0m4.028s
+user    0m3.591s
+sys     0m0.438s
+
+$ time taskset -c 1 python whispers.py
+real    0m6.585s
+user    0m5.981s
+sys     0m0.608s
+
+$ time taskset -c 1 python whispers.py -m pthreading
+real    0m9.513s
+user    0m8.761s
+sys     0m0.760s
+```
+
+### threadpool.py
+
+```
+$ time python threadpool.py -m cthreading
+real    0m28.950s
+user    0m23.775s
+sys     0m19.981s
+
+$ time python threadpool.py
+real    1m6.981s
+user    1m1.734s
+sys     0m46.659s
+
+$ time python threadpool.py -m pthreading
+real    0m59.755s
+user    0m54.212s
+sys     0m32.114s
+```
+
+### threadpool.py (pinned to 1 cpu)
+
+```
+$ time taskset -c 1 python threadpool.py -m cthreading
+real    0m8.946s
+user    0m6.242s
+sys     0m2.711s
+
+$ time taskset -c 1 python threadpool.py
+real    0m12.724s
+user    0m10.469s
+sys     0m2.265s
+
+$ time taskset -c 1 python threadpool.py -m pthreading
+real    0m14.768s
+user    0m12.195s
+sys     0m2.585s
+```
+
+### sleepless.py
+
+```
+$ time python sleepless.py -m cthreading
+real    0m10.278s
+user    0m0.094s
+sys     0m0.261s
+
+$ time python sleepless.py
+real    0m10.373s
+user    0m1.248s
+sys     0m1.569s
+
+$ time python sleepless.py -m pthreading
+real    0m10.333s
+user    0m0.172s
+sys     0m0.277s
+```
+
+### sleepless.py (pinned to 1 cpu)
+
+```
+$ time taskset -c 1 python sleepless.py -m cthreading
+real    0m10.256s
+user    0m0.078s
+sys     0m0.216s
+
+$ time taskset -c 1 python sleepless.py
+real    0m10.282s
+user    0m0.308s
+sys     0m0.411s
+
+$ time taskset -c 1 python sleepless.py -m pthreading
+real    0m10.275s
+user    0m0.099s
+sys     0m0.224s
+```
+
 ## Untitled Server
 
 - cpu: Intel(R) Xeon(R) CPU E5-4620 0 @ 2.20GHz
