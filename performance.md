@@ -432,6 +432,72 @@ user    0m0.345s
 sys     0m0.162s
 ```
 
+
+## IBM POWER S822L (system python)
+
+- cpu: POWER8E (raw), altivec supported
+- cores: 152
+- os: RHEL 7.2
+- python: 2.7.5
+
+### whispers.py
+
+```
+# time python whispers.py -m cthreading
+real    0m5.421s
+user    0m5.132s
+sys     0m1.273s
+
+# time python whispers.py
+real    0m21.949s
+user    0m18.373s
+sys     0m15.217s
+
+# time python whispers.py -m pthreading
+real    0m35.771s
+user    0m29.316s
+sys     0m23.688s
+```
+
+### threadpool.py
+
+```
+# time python threadpool.py -m cthreading
+real    0m11.553s
+user    0m9.385s
+sys     0m5.494s
+
+# time python threadpool.py
+real    0m33.073s
+user    0m26.543s
+sys     0m18.996s
+
+# time python threadpool.py -m pthreading
+real    0m38.612s
+user    0m31.262s
+sys     0m17.284s
+```
+
+### sleepless.py
+
+```
+# time python sleepless.py -m cthreading
+real    0m10.054s
+user    0m0.055s
+sys     0m0.022s
+
+# time python sleepless.py -m pthreading
+real    0m10.078s
+user    0m0.105s
+sys     0m0.011s
+
+# time python sleepless.py
+real    0m10.081s
+user    0m0.351s
+sys     0m0.199s
+```
+
+
 ## Untitled Server
 
 - cpu: Intel(R) Xeon(R) CPU E5-4620 0 @ 2.20GHz
