@@ -337,6 +337,101 @@ user    0m0.099s
 sys     0m0.224s
 ```
 
+## IBM POWER S822L (upsteam python)
+
+- cpu: POWER8E (raw), altivec supported
+- cores: 152
+- os: RHEL 7.2
+- python: 2.7.10+
+- python3: 3.6.0a0
+
+### whispers.py
+
+```
+# time ../cpython/python whispers.py -m cthreading (python 2.7.10+ with cthreading)
+real    0m4.809s
+user    0m4.288s
+sys     0m1.512s
+
+# time ../cpython/python whispers.py (python 3.6.0a0 with thread-condition)
+real    0m5.203s
+user    0m4.912s
+sys     0m0.613s
+
+# time ../cpython/python whispers.py (python 3.6.0a0)
+real    0m11.786s
+user    0m10.923s
+sys     0m1.509s
+
+# time ../cpython/python whispers.py (python 2.7.10+)
+real    0m23.077s
+user    0m18.524s
+sys     0m17.904s
+
+# time ../cpython/python whispers.py -m pthreading (python 2.7.10+ with pthreading)
+real    0m34.609s
+user    0m28.547s
+sys     0m24.759s
+```
+
+### threadpool.py
+
+```
+# time ../cpython/python threadpool.py (python 3.6.0a0 with thread-condition)
+real    0m9.588s
+user    0m7.863s
+sys     0m3.522s
+
+# time ../cpython/python threadpool.py -m cthreading (python 2.7.10+ with cthreading)
+real    0m11.273s
+user    0m8.510s
+sys     0m6.570s
+
+# time ../cpython/python threadpool.py (python 3.6.0a0)
+real    0m18.332s
+user    0m15.657s
+sys     0m5.463s
+
+# time ../cpython/python threadpool.py (python 2.7.10+)
+real    0m26.310s
+user    0m20.807s
+sys     0m16.514s
+
+# time ../cpython/python threadpool.py -m pthreading (python 2.7.10+ with pthreading)
+real    0m29.761s
+user    0m24.794s
+sys     0m13.554s
+```
+
+### sleepless.py
+
+```
+# time ../cpython/python sleepless.py -m cthreading (python 2.7.10+ with cthreading)
+real    0m10.050s
+user    0m0.054s
+sys     0m0.018s
+
+# time ../cpython/python sleepless.py (python 3.6.0a0  with thread-condition)
+real    0m10.062s
+user    0m0.026s
+sys     0m0.052s
+
+# time ../cpython/python sleepless.py (python 3.6.0a0)
+real    0m10.068s
+user    0m0.060s
+sys     0m0.024s
+
+# time ../cpython/python sleepless.py -m pthreading (python 2.7.10+ with pthreading)
+real    0m10.084s
+user    0m0.078s
+sys     0m0.033s
+
+# time ../cpython/python sleepless.py (python 2.7.10+)
+real    0m10.074s
+user    0m0.345s
+sys     0m0.162s
+```
+
 ## Untitled Server
 
 - cpu: Intel(R) Xeon(R) CPU E5-4620 0 @ 2.20GHz
