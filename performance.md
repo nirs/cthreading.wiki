@@ -6,7 +6,7 @@ Presented here is the timing info for some benchmarks:
 
 - whispers.py - creates 200 threads, each has a left and right queue. The thread reads from the previous thread's left queue, and writes to the next thread's right queue. During the test, it writes 5000 messages to the leftmost queue, and reads messages from the rightmost queue.
 
-- threadpool.py - create 200 threads, all reading from a source queue, and writing to a destination queue. The test pushes 5000 numbers into the source queue and reads them from the destination queue.
+- threadpool.py - create 20 threads, all reading from a source queue, and writing to a destination queue. The test pushes 3000 numbers into the source queue and reads them from the destination queue, and repeat the test 200 times.
 
 - sleepless.py - create 400 threads waiting on `Condition.wait()` with a 10 seconds timeout. Python 2 consumes lot of CPU because it implements `wait()` by polling.
 
